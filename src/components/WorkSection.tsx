@@ -12,7 +12,6 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   onOpenProject,
   onPlayReel,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'film' | 'music-video' | 'animation'>('all');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -95,10 +94,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const filteredProjects = PROJECTS.filter((p) => {
-    if (filter === 'all') return true;
-    return p.category === filter;
-  });
+  const filteredProjects = PROJECTS;
 
   const isAnyHovered = hoveredProject !== null;
 
@@ -145,44 +141,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         className="w-full flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b transition-colors duration-300"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
-        <div className="flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-8">
-          <h1
-            className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.02em] flex items-baseline gap-2.5"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            All Work{' '}
-            <span className="font-mono text-xs sm:text-sm opacity-50 tracking-wide font-light">
-              [{filteredProjects.length}]
-            </span>
-          </h1>
-
-          {/* Category filters */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(
-              [
-                { id: 'all', label: 'ALL' },
-                { id: 'film', label: 'FILM' },
-                { id: 'music-video', label: 'MUSIC VIDEO' },
-                { id: 'animation', label: 'ANIMATION' },
-              ] as const
-            ).map((cat) => {
-              const active = filter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setFilter(cat.id)}
-                  className={`font-mono text-[10px] tracking-wider px-2.5 py-1 rounded transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[var(--fg-primary)] text-[var(--bg-primary)] font-medium shadow-sm'
-                      : 'border border-[var(--border-subtle)] opacity-50 hover:opacity-100 hover:border-current'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <h1
+          className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.02em]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          All Work
+        </h1>
 
         {/* View Mode Toggle - Pinned to far right */}
         <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-widest opacity-60 self-end sm:self-auto">
