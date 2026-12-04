@@ -14,7 +14,52 @@ interface TimeDisplayInfo {
   label: string;
 }
 
-function getTimeDisplayInfo(date: Date, timeZone: string, overrideCity?: string): TimeDisplayInfo {
+function detectVisitorTimeZone(): string {
+  try {
+    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (detected && typeof detected === 'string') {
+      return detected;
+    }
+  } catch {
+    // Fall through to UTC fallback
+  }
+  return 'UTC';
+}
+
+function getShortTzCode(date: Date, timeZone: string): string {
+  if (timeZone === 'Asia/Kolkata' || timeZone === 'Asia/Calcutta') {
+    return 'IST';
+  }
+
+  // Pick a locale that yields clean regional abbreviations (e.g. GMT/BST for UK, EST/PST for US)
+  const preferredLocale = timeZone.startsWith('Europe/')
+    ? 'en-GB'
+    : timeZone.startsWith('America/')
+      ? 'en-US'
+      : typeof navigator !== 'undefined' && navigator.language
+        ? navigator.language
+        : 'en-US';
+
+  try {
+    const tzParts = new Intl.DateTimeFormat(preferredLocale, {
+      timeZone,
+      timeZoneName: 'short',
+    }).formatToParts(date);
+    const code = tzParts.find((p) => p.type === 'timeZoneName')?.value;
+    if (code) return code;
+  } catch {
+    // Fall through
+  }
+
+  return 'UTC';
+}
+
+function getTimeDisplayInfo(
+  date: Date,
+  timeZone: string,
+  overrideCity?: string,
+  isVisitorLocal = false
+): TimeDisplayInfo {
   let resolvedTz = timeZone;
   try {
     new Intl.DateTimeFormat('en-GB', { timeZone: resolvedTz }).format(date);
@@ -29,24 +74,18 @@ function getTimeDisplayInfo(date: Date, timeZone: string, overrideCity?: string)
     hourCycle: 'h23',
   }).formatToParts(date);
 
-  const hours = parts.find((p) => p.type === 'hour')?.value || '00';
-  const minutes = parts.find((p) => p.type === 'minute')?.value || '00';
+  const hours = (parts.find((p) => p.type === 'hour')?.value || '00').padStart(2, '0');
+  const minutes = (parts.find((p) => p.type === 'minute')?.value || '00').padStart(2, '0');
+  const tzCode = getShortTzCode(date, resolvedTz);
 
-  const tzParts = new Intl.DateTimeFormat('en-US', {
-    timeZone: resolvedTz,
-    timeZoneName: 'short',
-  }).formatToParts(date);
-
-  let tzCode = tzParts.find((p) => p.type === 'timeZoneName')?.value || 'UTC';
-  if (
-    (resolvedTz === 'Asia/Kolkata' || resolvedTz === 'Asia/Calcutta') &&
-    tzCode.startsWith('GMT')
-  ) {
-    tzCode = 'IST';
+  let city = overrideCity;
+  if (!city) {
+    if (isVisitorLocal && (resolvedTz === 'Asia/Kolkata' || resolvedTz === 'Asia/Calcutta')) {
+      city = 'Your Time';
+    } else {
+      city = resolvedTz.split('/').pop()?.replace(/_/g, ' ') || resolvedTz;
+    }
   }
-
-  const city =
-    overrideCity || resolvedTz.split('/').pop()?.replace(/_/g, ' ') || resolvedTz;
 
   return {
     hours,
@@ -133,20 +172,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   onNavigateToContact,
 }) => {
   const [now, setNow] = useState<Date>(() => new Date());
-  const [visitorTz, setVisitorTz] = useState<string>('UTC');
+  const [visitorTz] = useState<string>(() => detectVisitorTimeZone());
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [spinKey, setSpinKey] = useState<number>(0);
 
   useEffect(() => {
-    try {
-      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (detected) {
-        setVisitorTz(detected);
-      }
-    } catch {
-      setVisitorTz('UTC');
-    }
-
     const timer = setInterval(() => {
       setNow(new Date());
     }, 1000);
@@ -161,7 +191,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     setSpinKey((prev) => prev + 1);
   };
 
-  const localInfo = getTimeDisplayInfo(now, visitorTz);
+  const localInfo = getTimeDisplayInfo(now, visitorTz, undefined, true);
   const studioInfo = getTimeDisplayInfo(now, 'Asia/Kolkata', 'Bengaluru');
   const activeInfo = isHovered ? studioInfo : localInfo;
 
