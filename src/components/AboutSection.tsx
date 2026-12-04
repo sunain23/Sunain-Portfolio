@@ -14,16 +14,87 @@ interface TimeDisplayInfo {
   label: string;
 }
 
-function detectVisitorTimeZone(): string {
+interface VisitorLocation {
+  timeZone: string;
+  city?: string;
+}
+
+function isValidTimeZone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-GB', { timeZone: tz }).format(new Date());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function detectBrowserTimeZone(): string {
   try {
     const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (detected && typeof detected === 'string') {
+    if (detected && typeof detected === 'string' && isValidTimeZone(detected)) {
       return detected;
     }
   } catch {
     // Fall through to UTC fallback
   }
   return 'UTC';
+}
+
+async function fetchIpVisitorLocation(signal: AbortSignal): Promise<VisitorLocation | null> {
+  const providers: Array<{
+    url: string;
+    parse: (data: Record<string, unknown>) => VisitorLocation | null;
+  }> = [
+    {
+      url: 'https://get.geojs.io/v1/ip/geo.json',
+      parse: (data) => {
+        const tz = typeof data.timezone === 'string' ? data.timezone : '';
+        if (!tz || !isValidTimeZone(tz)) return null;
+        const city = typeof data.city === 'string' && data.city.trim() ? data.city.trim() : undefined;
+        return { timeZone: tz, city };
+      },
+    },
+    {
+      url: 'https://ipwho.is/?fields=success,city,timezone',
+      parse: (data) => {
+        if (data.success === false) return null;
+        const tzObj = data.timezone as { id?: unknown } | undefined;
+        const tz = typeof tzObj?.id === 'string' ? tzObj.id : '';
+        if (!tz || !isValidTimeZone(tz)) return null;
+        const city = typeof data.city === 'string' && data.city.trim() ? data.city.trim() : undefined;
+        return { timeZone: tz, city };
+      },
+    },
+    {
+      url: 'https://ipapi.co/json/',
+      parse: (data) => {
+        if (data.error) return null;
+        const tz = typeof data.timezone === 'string' ? data.timezone : '';
+        if (!tz || !isValidTimeZone(tz)) return null;
+        const city = typeof data.city === 'string' && data.city.trim() ? data.city.trim() : undefined;
+        return { timeZone: tz, city };
+      },
+    },
+  ];
+
+  for (const provider of providers) {
+    if (signal.aborted) return null;
+    try {
+      const res = await fetch(provider.url, {
+        signal,
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) continue;
+      const data = (await res.json()) as Record<string, unknown>;
+      const parsed = provider.parse(data);
+      if (parsed) return parsed;
+    } catch {
+      // Try next fallback provider
+    }
+  }
+
+  return null;
 }
 
 function getShortTzCode(date: Date, timeZone: string): string {
@@ -60,12 +131,7 @@ function getTimeDisplayInfo(
   overrideCity?: string,
   isVisitorLocal = false
 ): TimeDisplayInfo {
-  let resolvedTz = timeZone;
-  try {
-    new Intl.DateTimeFormat('en-GB', { timeZone: resolvedTz }).format(date);
-  } catch {
-    resolvedTz = 'UTC';
-  }
+  const resolvedTz = isValidTimeZone(timeZone) ? timeZone : 'UTC';
 
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: resolvedTz,
@@ -85,6 +151,12 @@ function getTimeDisplayInfo(
     } else {
       city = resolvedTz.split('/').pop()?.replace(/_/g, ' ') || resolvedTz;
     }
+  } else if (
+    isVisitorLocal &&
+    city.toLowerCase() === 'bengaluru' &&
+    (resolvedTz === 'Asia/Kolkata' || resolvedTz === 'Asia/Calcutta')
+  ) {
+    city = 'Your Time';
   }
 
   return {
@@ -172,7 +244,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   onNavigateToContact,
 }) => {
   const [now, setNow] = useState<Date>(() => new Date());
-  const [visitorTz] = useState<string>(() => detectVisitorTimeZone());
+  const [visitorLocation, setVisitorLocation] = useState<VisitorLocation>(() => ({
+    timeZone: detectBrowserTimeZone(),
+  }));
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [spinKey, setSpinKey] = useState<number>(0);
 
@@ -184,6 +258,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     return () => clearInterval(timer);
   }, []);
 
+  // Detect real network/IP timezone so visitors (including VPN users) see their active region's time
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchIpVisitorLocation(controller.signal).then((detected) => {
+      if (!detected || controller.signal.aborted) return;
+      setVisitorLocation((prev) => {
+        if (prev.timeZone !== detected.timeZone) {
+          setSpinKey((k) => k + 1);
+        }
+        return detected;
+      });
+    });
+
+    return () => controller.abort();
+  }, []);
+
   const handleToggleHover = (nextHovered: boolean) => {
     if (nextHovered === isHovered) return;
     soundscape.playHoverSound();
@@ -191,7 +282,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     setSpinKey((prev) => prev + 1);
   };
 
-  const localInfo = getTimeDisplayInfo(now, visitorTz, undefined, true);
+  const localInfo = getTimeDisplayInfo(
+    now,
+    visitorLocation.timeZone,
+    visitorLocation.city,
+    true
+  );
   const studioInfo = getTimeDisplayInfo(now, 'Asia/Kolkata', 'Bengaluru');
   const activeInfo = isHovered ? studioInfo : localInfo;
 

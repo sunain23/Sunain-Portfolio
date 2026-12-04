@@ -38,9 +38,9 @@ export const Navigation: React.FC<NavigationProps> = ({
         onMouseEnter={() => soundscape.playHoverSound()}
         className={`pointer-events-auto text-[13px] tracking-[0.04em] font-normal hover:opacity-75 transition-all duration-300 cursor-pointer bg-transparent border-none p-0 ${textColor}`}
         style={{ fontFamily: 'var(--font-display)' }}
-        aria-label="Untitled. Home"
+        aria-label="Home"
       >
-        &ldquo;Untitled.&rdquo;
+        Home
       </button>
 
       {/* Nav Right */}
