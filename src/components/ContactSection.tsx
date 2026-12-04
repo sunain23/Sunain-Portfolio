@@ -255,42 +255,6 @@ export const ContactSection: React.FC = () => {
               </a>
             </div>
           </div>
-
-          {/* Elsewhere / Socials */}
-          <div>
-            <span className="block text-[10px] opacity-40 uppercase tracking-widest mb-3">
-              ELSEWHERE
-            </span>
-            <div className="space-y-3">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between py-2.5 border-b group transition-opacity opacity-80 hover:opacity-100"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <div>
-                  <span className="block text-sm font-normal tracking-wide">Instagram</span>
-                  <span className="text-[11px] opacity-50">@untitled.films</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between py-2.5 border-b group transition-opacity opacity-80 hover:opacity-100"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <div>
-                  <span className="block text-sm font-normal tracking-wide">YouTube</span>
-                  <span className="text-[11px] opacity-50">Untitled. Films</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-            </div>
-          </div>
         </div>
 
         {/* Right Column: Interactive Form */}
