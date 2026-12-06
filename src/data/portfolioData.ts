@@ -304,6 +304,7 @@ export const STUDIO_INFO = {
   location: 'Bengaluru, India',
   address: 'Bengaluru, Karnataka',
   email: 'connect.sunain23@gmail.com',
+  secondaryEmail: 'contact.sunain23@gmail.com',
   bookingStatus: 'Available for freelance & studio commissions',
   representation: 'Rivera Collective — Asia-Pacific & Global',
   founded: '2016',
