@@ -132,23 +132,23 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
             transition={{ duration: 0.42, ease: EASE_CINEMA }}
             className="w-full"
           >
-            {/* FULL-SCREEN VIEWPORT STAGE (100dvh): Header + Full-Frame Video Player aligned cleanly in-frame */}
-            <div className="w-full h-[100dvh] min-h-[540px] px-4 sm:px-8 lg:px-10 pt-5 sm:pt-6 pb-5 sm:pb-6 flex flex-col gap-4">
+            {/* FULL-SCREEN VIEWPORT STAGE: Clean 16:9 framing on mobile, 100dvh full-frame stage on desktop */}
+            <div className="w-full h-auto md:h-[100dvh] md:min-h-[540px] px-5 sm:px-8 lg:px-10 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-6 pb-4 sm:pb-6 flex flex-col gap-3.5 sm:gap-4">
               {/* Compact Edge-Aligned Top Bar */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, delay: 0.04, ease: EASE_CINEMA }}
-                className="flex items-center justify-between gap-4 shrink-0"
+                className="flex items-start sm:items-center justify-between gap-3 sm:gap-4 shrink-0"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
                   <h2
-                    className="text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight uppercase truncate"
+                    className="text-lg sm:text-3xl lg:text-4xl leading-snug font-normal tracking-tight uppercase line-clamp-2 sm:truncate"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {project.title}
                   </h2>
-                  <div className="flex items-center gap-2.5 font-mono text-[11px] opacity-55 uppercase tracking-widest shrink-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] sm:text-[11px] opacity-55 uppercase tracking-widest shrink-0">
                     <span className="tabular-nums">{project.number}</span>
                     <span>&middot;</span>
                     <span>{project.categoryLabel}</span>
@@ -160,19 +160,19 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
                 {/* Close Button */}
                 <button
                   onClick={onClose}
-                  className="p-2 sm:p-2.5 rounded-full border border-current opacity-65 hover:opacity-100 transition-all cursor-pointer bg-transparent shrink-0"
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-current opacity-70 hover:opacity-100 transition-all cursor-pointer bg-transparent shrink-0"
                   aria-label="Close Project Panel"
                 >
                   <X className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </motion.div>
 
-              {/* Full-Screen Aligned Video Stage — Fills remaining viewport height cleanly */}
+              {/* Video Stage — Crisp 16:9 on mobile portrait, fills remaining viewport height on desktop */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.08, ease: EASE_CINEMA }}
-                className="flex-1 min-h-0 w-full flex items-center justify-center"
+                className="w-full md:flex-1 md:min-h-0 flex items-center justify-center"
               >
                 {project.videoUrl ? (
                   <CinemaVideoPlayer
@@ -185,11 +185,11 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
                     isPausedExternally={isTheaterOpen}
                     onVideoElementChange={setVideoEl}
                     onOpenTheater={() => onPlayReel(project)}
-                    className="w-full h-full"
-                    stageClassName="w-full h-full"
+                    className="w-full md:h-full"
+                    stageClassName="w-full aspect-video md:aspect-auto md:h-full"
                   />
                 ) : (
-                  <div className="relative w-full h-full bg-black overflow-hidden rounded-sm border border-[#e8e4de]/14 shadow-2xl">
+                  <div className="relative w-full aspect-video md:aspect-auto md:h-full bg-black overflow-hidden rounded-sm border border-[#e8e4de]/14 shadow-2xl">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -203,15 +203,15 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
             </div>
 
             {/* BELOW-THE-FOLD: Full-Width Aligned Overview, Optional Credits & Pager */}
-            <div className="w-full px-4 sm:px-8 lg:px-10 pb-14">
+            <div className="w-full px-5 sm:px-8 lg:px-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-14">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.48, delay: 0.14, ease: EASE_CINEMA }}
                 className={
                   project.credits.length > 0
-                    ? 'grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 py-10 border-t'
-                    : 'py-10 border-t'
+                    ? 'grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 py-7 sm:py-10 border-t'
+                    : 'py-7 sm:py-10 border-t'
                 }
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
@@ -219,11 +219,11 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
                 <div
                   className={
                     project.credits.length > 0
-                      ? 'md:col-span-5 flex flex-col justify-between gap-6'
-                      : 'max-w-3xl flex flex-col gap-5'
+                      ? 'md:col-span-5 flex flex-col justify-between gap-5 sm:gap-6'
+                      : 'max-w-3xl flex flex-col gap-4 sm:gap-5'
                   }
                 >
-                  <p className="text-sm sm:text-base leading-relaxed opacity-85">
+                  <p className="text-[14px] sm:text-base leading-relaxed opacity-85">
                     {project.desc}
                   </p>
 
@@ -248,10 +248,10 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
                       {project.credits.map((credit, idx) => (
                         <div
                           key={idx}
-                          className="flex items-baseline justify-between gap-4 py-2.5 border-b font-mono text-xs"
+                          className="flex items-baseline justify-between gap-3 sm:gap-4 py-2.5 border-b font-mono text-[11px] sm:text-xs"
                           style={{ borderColor: 'var(--border-subtle)' }}
                         >
-                          <span className="text-[11px] opacity-50 uppercase shrink-0">
+                          <span className="text-[10px] sm:text-[11px] opacity-50 uppercase shrink-0">
                             {credit.role}
                           </span>
                           <span className="text-right font-normal">
@@ -264,36 +264,36 @@ export const ProjectPanel: React.FC<ProjectPanelProps> = ({
                 )}
               </motion.div>
 
-              {/* Panel Footer Navigation */}
+              {/* Panel Footer Navigation — Balanced 2-col pager on mobile, edge-aligned bar on desktop */}
               <div
-                className="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs tracking-wider"
+                className="pt-6 sm:pt-8 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6 font-mono text-[11px] sm:text-xs tracking-wider"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <button
                   onClick={onClose}
-                  className="opacity-60 hover:opacity-100 underline underline-offset-4 cursor-pointer transition-opacity bg-transparent border-none p-0"
+                  className="order-2 sm:order-1 min-h-[44px] sm:min-h-0 flex items-center justify-center sm:justify-start opacity-65 hover:opacity-100 underline underline-offset-4 cursor-pointer transition-opacity bg-transparent border-none p-0 whitespace-nowrap"
                 >
                   &larr; BACK TO PORTFOLIO
                 </button>
 
                 {/* Project pager */}
-                <div className="flex items-center gap-6">
+                <div className="order-1 sm:order-2 grid grid-cols-2 sm:flex sm:items-center gap-3 sm:gap-6 w-full sm:w-auto">
                   <button
                     onClick={() => onSelectProject(prevProject.id)}
-                    className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none p-0"
+                    className="min-h-[44px] sm:min-h-0 flex items-center justify-start gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none p-0 min-w-0 text-left"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>[{prevProject.number}] {prevProject.title}</span>
+                    <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">[{prevProject.number}] {prevProject.title}</span>
                   </button>
 
-                  <span className="opacity-20">|</span>
+                  <span className="hidden sm:inline opacity-20">|</span>
 
                   <button
                     onClick={() => onSelectProject(nextProject.id)}
-                    className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none p-0"
+                    className="min-h-[44px] sm:min-h-0 flex items-center justify-end gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none p-0 min-w-0 text-right"
                   >
-                    <span>[{nextProject.number}] {nextProject.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span className="truncate">[{nextProject.number}] {nextProject.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>
               </div>

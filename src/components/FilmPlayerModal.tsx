@@ -48,7 +48,7 @@ export const FilmPlayerModal: React.FC<FilmPlayerModalProps> = ({
       exit={{ opacity: 0, transition: { duration: 0.28, ease: EASE_CINEMA } }}
       transition={{ duration: 0.38, ease: EASE_CINEMA }}
       onClick={onClose}
-      className="fixed inset-0 z-[70] flex flex-col p-4 sm:p-6 lg:p-8 bg-[#050505] overflow-hidden"
+      className="fixed inset-0 z-[70] flex flex-col px-4 sm:px-6 lg:px-8 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-6 lg:py-8 bg-[#050505] overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} Theater Screening`}
@@ -84,13 +84,13 @@ export const FilmPlayerModal: React.FC<FilmPlayerModalProps> = ({
         className="relative z-10 w-full h-full flex flex-col gap-3.5"
       >
         {/* Clean Unboxed Top Header Row */}
-        <div className="flex items-baseline justify-between gap-4 px-0.5 text-[#e8e4de] shrink-0">
-          <div className="flex items-baseline gap-3 min-w-0">
-            <span className="font-mono text-[11px] opacity-45 tabular-nums shrink-0">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 px-0.5 text-[#e8e4de] shrink-0">
+          <div className="flex items-baseline gap-2.5 sm:gap-3 min-w-0">
+            <span className="font-mono text-[10px] sm:text-[11px] opacity-45 tabular-nums shrink-0">
               {project.number}
             </span>
             <h2
-              className="text-lg sm:text-xl font-normal tracking-tight uppercase truncate"
+              className="text-sm sm:text-xl font-normal tracking-tight uppercase truncate"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {project.title}
@@ -100,12 +100,12 @@ export const FilmPlayerModal: React.FC<FilmPlayerModalProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             {onOpenCredits && (
               <button
                 type="button"
                 onClick={() => onOpenCredits(project.id)}
-                className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#e8e4de]/65 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0 whitespace-nowrap"
+                className="min-h-[40px] sm:min-h-0 flex items-center font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#e8e4de]/70 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0 whitespace-nowrap"
               >
                 {project.credits.length > 0 ? 'Credits' : 'Details'}
               </button>
@@ -113,7 +113,7 @@ export const FilmPlayerModal: React.FC<FilmPlayerModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-full border border-[#e8e4de]/25 text-[#e8e4de]/75 hover:text-[#e8e4de] hover:border-[#c8b89a] transition-colors cursor-pointer bg-transparent"
+              className="w-10 h-10 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border border-[#e8e4de]/25 text-[#e8e4de]/75 hover:text-[#e8e4de] hover:border-[#c8b89a] transition-colors cursor-pointer bg-transparent"
               aria-label="Close theater screening"
             >
               <X className="w-4 h-4" />

@@ -232,7 +232,7 @@ export default function App() {
 
       {/* Global Page Footer */}
       <footer
-        className="w-full py-8 px-6 sm:px-10 border-t font-mono text-[11px] tracking-widest flex items-center justify-center opacity-50 max-w-7xl mx-auto transition-colors duration-300"
+        className="w-full pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-8 px-5 sm:px-8 lg:px-10 border-t font-mono text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-widest flex items-center justify-center text-center opacity-50 transition-colors duration-300"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <span>&copy;2026 &ldquo;SUNAIN.&rdquo; &middot; ALL RIGHTS RESERVED</span>

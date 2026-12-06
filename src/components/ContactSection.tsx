@@ -175,15 +175,15 @@ export const ContactSection: React.FC = () => {
   const isSubmitting = status === 'submitting';
 
   return (
-    <section className="min-h-screen pt-24 sm:pt-28 pb-16 px-6 sm:px-8 lg:px-10 w-full flex flex-col justify-between">
+    <section className="min-h-screen pt-20 sm:pt-28 pb-12 sm:pb-16 px-5 sm:px-8 lg:px-10 w-full flex flex-col justify-between">
       <div className="w-full">
         {/* Heading & Booking Status — aligned edge-to-edge with Navigation, Work & About */}
         <div
-          className="w-full pb-6 border-b flex flex-col sm:flex-row sm:items-end justify-between gap-4 transition-colors duration-300"
+          className="w-full pb-5 sm:pb-6 border-b flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 transition-colors duration-300"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
           <div>
-            <span className="font-mono text-[10px] opacity-45 uppercase tracking-[0.14em] block mb-2">
+            <span className="font-mono text-[10px] opacity-45 uppercase tracking-[0.14em] block mb-1.5 sm:mb-2">
               COMMISSION &middot; INQUIRIES
             </span>
             <h1
@@ -195,7 +195,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Booking Status Line */}
-          <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] uppercase opacity-80 sm:pb-1">
+          <div className="flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.12em] uppercase opacity-80 sm:pb-1">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -205,11 +205,11 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Fullscreen-Balanced 2-Column Editorial Grid */}
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 pt-12 sm:pt-14 items-start">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-16 xl:gap-24 pt-8 sm:pt-14 items-start">
           {/* Left Column: Editorial Invite & Direct Email */}
-          <div className="lg:col-span-5 flex flex-col gap-10">
+          <div className="lg:col-span-5 flex flex-col gap-7 sm:gap-10">
             <p
-              className="text-xl sm:text-2xl font-normal leading-[1.45] text-[var(--fg-primary)] tracking-[-0.01em] max-w-md"
+              className="text-[19px] sm:text-2xl font-normal leading-[1.42] sm:leading-[1.45] text-[var(--fg-primary)] tracking-[-0.01em] max-w-md"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               For film commissions, visual direction, or collaborations, reach out directly or send a brief.
@@ -217,22 +217,22 @@ export const ContactSection: React.FC = () => {
 
             {/* Emails with One-Click Copy */}
             <div
-              className="pt-8 border-t font-mono text-xs"
+              className="pt-6 sm:pt-8 border-t font-mono text-xs"
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               <span className="text-[10px] opacity-40 uppercase tracking-[0.14em] mb-4 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5" /> DIRECT EMAIL
               </span>
-              <div className="space-y-5">
+              <div className="space-y-4 sm:space-y-5">
                 {contactEmails.map((address) => {
                   const isCopied = copiedEmail === address;
                   return (
                     <div key={address}>
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => handleCopyEmail(address)}
-                          className="group inline-flex items-center gap-2.5 text-left text-base sm:text-lg font-normal bg-transparent border-none p-0 text-current cursor-pointer"
+                          className="group min-h-[36px] sm:min-h-0 inline-flex items-center gap-2.5 text-left text-[15px] sm:text-lg font-normal bg-transparent border-none p-0 text-current cursor-pointer"
                           title={`Click to copy ${address}`}
                           aria-label={`Copy ${address}`}
                         >
@@ -269,14 +269,14 @@ export const ContactSection: React.FC = () => {
                           </span>
                         </button>
                       </div>
-                      <div className="mt-2 flex items-center gap-3 text-[10px] tracking-[0.12em] uppercase">
+                      <div className="mt-1 sm:mt-2 flex items-center gap-3 text-[10px] tracking-[0.12em] uppercase">
                         <span className="opacity-40">
                           {isCopied ? 'Copied to clipboard' : 'Click address to copy'}
                         </span>
                         <span className="opacity-20">&middot;</span>
                         <a
                           href={`mailto:${address}`}
-                          className="opacity-55 hover:opacity-100 underline underline-offset-4 transition-opacity"
+                          className="py-1 sm:py-0 inline-block opacity-60 sm:opacity-55 hover:opacity-100 underline underline-offset-4 transition-opacity"
                         >
                           Open Mail App
                         </a>
@@ -289,13 +289,13 @@ export const ContactSection: React.FC = () => {
 
             {/* Subtle Response Window Row */}
             <div
-              className="pt-6 border-t flex items-baseline justify-between gap-4 font-mono text-xs max-w-md"
+              className="pt-5 sm:pt-6 border-t flex items-baseline justify-between gap-4 font-mono text-xs w-full sm:max-w-md"
               style={{ borderColor: 'var(--border-subtle)' }}
             >
-              <span className="text-[10px] tracking-[0.12em] uppercase opacity-40">
+              <span className="text-[10px] tracking-[0.12em] uppercase opacity-40 shrink-0">
                 RESPONSE TIME
               </span>
-              <span className="text-[12px] text-[var(--fg-dim)]">
+              <span className="text-[12px] text-[var(--fg-dim)] text-right">
                 Typically within 48 hours
               </span>
             </div>
@@ -354,7 +354,7 @@ export const ContactSection: React.FC = () => {
                 />
 
                 {/* Name & Email Side-by-Side on Desktop */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label
                       htmlFor="cf-name"
@@ -371,7 +371,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="e.g. Elena Moreau"
-                      className="w-full px-4 py-3 rounded text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors disabled:opacity-50"
+                      className="w-full min-h-[46px] px-4 py-3 rounded text-base sm:text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors disabled:opacity-50"
                     />
                   </div>
 
@@ -391,7 +391,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                       placeholder="elena@studio.com"
-                      className="w-full px-4 py-3 rounded text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors disabled:opacity-50"
+                      className="w-full min-h-[46px] px-4 py-3 rounded text-base sm:text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors disabled:opacity-50"
                     />
                   </div>
                 </div>
@@ -401,17 +401,17 @@ export const ContactSection: React.FC = () => {
                   <label className="block font-mono text-[10px] tracking-[0.14em] uppercase opacity-55 mb-2">
                     PROJECT NATURE
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
                     {['Film', 'Music Video', 'Commercial', 'Sound / Post'].map((type) => (
                       <button
                         type="button"
                         key={type}
                         disabled={isSubmitting}
                         onClick={() => setFormState({ ...formState, projectType: type })}
-                        className={`font-mono text-xs py-2.5 px-3 rounded border transition-all cursor-pointer text-center disabled:opacity-50 ${
+                        className={`min-h-[44px] font-mono text-[11px] sm:text-xs py-2.5 px-2.5 sm:px-3 rounded border transition-all cursor-pointer text-center whitespace-nowrap disabled:opacity-50 ${
                           formState.projectType === type
                             ? 'bg-[var(--fg-primary)] text-[var(--bg-primary)] font-medium border-[var(--fg-primary)]'
-                            : 'border border-[var(--border-subtle)] opacity-60 hover:opacity-100'
+                            : 'border border-[var(--border-subtle)] opacity-65 sm:opacity-60 hover:opacity-100'
                         }`}
                       >
                         {type}
@@ -437,7 +437,7 @@ export const ContactSection: React.FC = () => {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Tell us about the narrative concept, scale, intended format, or delivery window..."
-                    className="w-full px-4 py-3 rounded text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors resize-y min-h-[132px] disabled:opacity-50"
+                    className="w-full px-4 py-3 rounded text-base sm:text-sm font-light bg-black/5 dark:bg-white/5 border border-[var(--border-subtle)] focus:border-current focus:outline-none transition-colors resize-y min-h-[132px] disabled:opacity-50"
                   />
                 </div>
 
@@ -484,11 +484,11 @@ export const ContactSection: React.FC = () => {
                 )}
 
                 {/* Submit Row — cleanly aligned to opposite edges on desktop */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 sm:gap-4 pt-1">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3.5 bg-[var(--fg-primary)] text-[var(--bg-primary)] font-mono text-xs tracking-widest uppercase font-medium rounded hover:opacity-90 active:scale-98 transition-all cursor-pointer shadow-md disabled:opacity-60 disabled:cursor-wait inline-flex items-center justify-center gap-2.5"
+                    className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-[var(--fg-primary)] text-[var(--bg-primary)] font-mono text-xs tracking-widest uppercase font-medium rounded hover:opacity-90 active:scale-98 transition-all cursor-pointer shadow-md disabled:opacity-60 disabled:cursor-wait inline-flex items-center justify-center gap-2.5"
                   >
                     {isSubmitting ? (
                       <>

@@ -43,7 +43,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-40 flex flex-col justify-between p-6 sm:p-10 lg:p-12 select-none backdrop-blur-md overflow-hidden"
+      className="fixed inset-0 z-40 flex flex-col justify-between px-5 sm:px-10 lg:px-12 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:py-10 lg:py-12 select-none backdrop-blur-md overflow-hidden"
       style={{
         backgroundColor: 'var(--nav-backdrop)',
         color: 'var(--fg-primary)',
@@ -58,7 +58,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center justify-end gap-5 pt-8 sm:pt-6 w-full"
+        className="flex items-center justify-end gap-5 pt-11 sm:pt-6 w-full"
       >
         {/* Audio Reel Soundscape (icon-only toggle) */}
         <button
@@ -67,7 +67,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
             handleAudioToggle();
           }}
           onMouseEnter={() => soundscape.playHoverSound()}
-          className="p-2 rounded-full opacity-65 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none text-[var(--fg-primary)]"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full opacity-70 hover:opacity-100 transition-opacity cursor-pointer bg-transparent border-none text-[var(--fg-primary)] -mr-2 sm:mr-0"
           title={isAudioActive ? 'Mute reel ambient audio' : 'Play reel ambient audio'}
           aria-label={isAudioActive ? 'Mute reel ambient audio' : 'Play reel ambient audio'}
         >
@@ -127,7 +127,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     stiffness: 380,
                     damping: 28,
                   }}
-                  className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] tracking-tight sm:tracking-[-0.03em] cursor-pointer bg-transparent border-none p-0 leading-none inline-block text-center relative origin-center"
+                  className="text-[42px] sm:text-7xl md:text-8xl lg:text-[100px] tracking-tight sm:tracking-[-0.03em] cursor-pointer bg-transparent border-none py-1.5 px-3 sm:p-0 leading-none inline-block text-center relative origin-center"
                   style={{
                     fontFamily: 'var(--font-display)',
                     color: 'var(--fg-primary)',

@@ -30,8 +30,17 @@ const SingleProjectSlide: React.FC<SingleProjectSlideProps> = ({
   const [isCanvasReady, setIsCanvasReady] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [isTouchViewport, setIsTouchViewport] = useState(false);
   // Start the first two slides immediately without waiting for IntersectionObserver
   const [isInView, setIsInView] = useState(index < 2);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)');
+    const update = () => setIsTouchViewport(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -223,7 +232,7 @@ const SingleProjectSlide: React.FC<SingleProjectSlideProps> = ({
     mouseY.set(0);
   };
 
-  const showTitle = isHovered || isFocused;
+  const showTitle = isTouchViewport || isHovered || isFocused;
   const showLiveVideo = Boolean(project.videoUrl) && (isVideoPlaying || isCanvasReady);
 
   return (
@@ -243,7 +252,7 @@ const SingleProjectSlide: React.FC<SingleProjectSlideProps> = ({
         }
       }}
       onBlur={() => setIsFocused(false)}
-      className="relative w-full h-screen min-h-screen overflow-hidden select-none bg-black flex flex-col justify-end border-b border-white/10 group/slide cursor-pointer"
+      className="relative w-full h-[100svh] min-h-[100svh] sm:h-screen sm:min-h-screen overflow-hidden select-none bg-black flex flex-col justify-end border-b border-white/10 group/slide cursor-pointer"
       style={{ scrollSnapAlign: 'start' }}
       role="button"
       tabIndex={0}
@@ -335,8 +344,8 @@ const SingleProjectSlide: React.FC<SingleProjectSlideProps> = ({
         <div className="absolute inset-0 z-30 film-grain opacity-10 pointer-events-none" />
       </div>
 
-      {/* ONLY the Film Name — Hidden at rest, smoothly revealed on hover */}
-      <div className="relative z-40 w-full px-6 sm:px-10 lg:px-12 pb-12 sm:pb-16 pointer-events-none">
+      {/* Film Name — Always legible on touch/mobile, smoothly revealed on desktop hover */}
+      <div className="relative z-40 w-full px-5 sm:px-10 lg:px-12 pb-[max(2rem,env(safe-area-inset-bottom))] sm:pb-16 pointer-events-none">
         <motion.div
           initial={false}
           animate={
@@ -348,10 +357,15 @@ const SingleProjectSlide: React.FC<SingleProjectSlideProps> = ({
             duration: showTitle ? 0.42 : 0.28,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="inline-block"
+          className="inline-block max-w-full"
         >
+          <div className="md:hidden flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-white/65 mb-1.5 tabular-nums">
+            <span>{project.number}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>{project.year}</span>
+          </div>
           <h2
-            className="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-white leading-tight drop-shadow-md uppercase"
+            className="text-2xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-white leading-[1.15] sm:leading-tight drop-shadow-md uppercase text-balance"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {project.title}

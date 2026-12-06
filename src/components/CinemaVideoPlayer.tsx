@@ -437,7 +437,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
                 e.stopPropagation();
                 toggleMute();
               }}
-              className="absolute top-4 left-4 z-30 flex items-center gap-2 px-3 py-1.5 bg-black/65 hover:bg-[#e8e4de] text-[#e8e4de] hover:text-[#0a0a0a] border border-[#e8e4de]/20 font-mono text-[10px] tracking-[0.16em] uppercase backdrop-blur-md transition-colors cursor-pointer whitespace-nowrap"
+              className="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 flex items-center gap-2 px-3 py-2 sm:py-1.5 bg-black/65 hover:bg-[#e8e4de] text-[#e8e4de] hover:text-[#0a0a0a] border border-[#e8e4de]/20 font-mono text-[10px] tracking-[0.16em] uppercase backdrop-blur-md transition-colors cursor-pointer whitespace-nowrap"
             >
               <VolumeX className="w-3.5 h-3.5" />
               <span>Tap for sound</span>
@@ -471,7 +471,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={togglePlay}
               aria-label={isEnded ? 'Replay video' : isPlaying ? 'Pause video' : 'Play video'}
-              className="absolute z-20 w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-black/50 hover:bg-black/70 border border-[#e8e4de]/30 hover:border-[#c8b89a]/80 text-[#e8e4de] flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
+              className="absolute z-20 w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full bg-black/50 hover:bg-black/70 border border-[#e8e4de]/30 hover:border-[#c8b89a]/80 text-[#e8e4de] flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer"
             >
               {isEnded ? (
                 <RotateCcw className="w-6 h-6 stroke-[1.5]" />
@@ -492,7 +492,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
             setHoverPercent(null);
           }}
           onClick={(e) => e.stopPropagation()}
-          className={`absolute inset-x-0 bottom-0 z-30 pt-14 pb-3.5 px-4 sm:px-5 bg-gradient-to-t from-black/90 via-black/45 to-transparent transition-opacity duration-300 ease-out ${
+          className={`absolute inset-x-0 bottom-0 z-30 pt-10 sm:pt-14 pb-2.5 sm:pb-3.5 px-3 sm:px-5 bg-gradient-to-t from-black/90 via-black/45 to-transparent transition-opacity duration-300 ease-out ${
             controlsVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
         >
@@ -511,7 +511,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
             aria-valuemin={0}
             aria-valuemax={Math.floor(duration)}
             aria-valuenow={Math.floor(currentTime)}
-            className="relative w-full py-2.5 cursor-pointer group/scrub touch-none"
+            className="relative w-full py-3 sm:py-2.5 cursor-pointer group/scrub touch-none"
           >
             {/* Hover Timecode Preview */}
             {hoverPercent !== null && duration > 0 && (
@@ -528,7 +528,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
             {/* Track Hairline */}
             <div
               className={`relative w-full bg-[#e8e4de]/20 transition-[height] duration-150 ${
-                isScrubbing ? 'h-[4px]' : 'h-[2px] group-hover/scrub:h-[4px]'
+                isScrubbing ? 'h-[4px]' : 'h-[3px] sm:h-[2px] group-hover/scrub:h-[4px]'
               }`}
             >
               {/* Buffered Segment */}
@@ -556,7 +556,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
                 className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#e8e4de] shadow-[0_0_10px_rgba(200,184,154,0.6)] pointer-events-none transition-transform duration-150 ${
                   isScrubbing
                     ? 'scale-110 opacity-100'
-                    : 'scale-0 group-hover/scrub:scale-100 opacity-0 group-hover/scrub:opacity-100'
+                    : 'scale-100 opacity-100 sm:scale-0 sm:group-hover/scrub:scale-100 sm:opacity-0 sm:group-hover/scrub:opacity-100'
                 }`}
                 style={{ left: `${progressPercent}%` }}
               />
@@ -564,14 +564,14 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
           </div>
 
           {/* Single-Row Editorial Controls Strip */}
-          <div className="flex items-center justify-between gap-4 pt-0.5 text-[#e8e4de]">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 pt-0.5 text-[#e8e4de]">
             {/* Left Transport: Play/Pause · Volume · Tabular Timecode */}
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-4 min-w-0">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isEnded ? 'Replay' : isPlaying ? 'Pause' : 'Play'}
-                className="w-8 h-8 flex items-center justify-center text-[#e8e4de]/90 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0 shrink-0"
+                className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-[#e8e4de]/90 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0 shrink-0"
               >
                 {isEnded ? (
                   <RotateCcw className="w-4 h-4 stroke-[1.6]" />
@@ -588,7 +588,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
                   type="button"
                   onClick={toggleMute}
                   aria-label={isMuted ? 'Unmute' : 'Mute'}
-                  className="w-8 h-8 flex items-center justify-center text-[#e8e4de]/80 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0"
+                  className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-[#e8e4de]/80 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0"
                 >
                   {isMuted || volume === 0 ? (
                     <VolumeX className="w-4 h-4 stroke-[1.6]" />
@@ -612,9 +612,9 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
               </div>
 
               {/* Clean Tabular Timecode */}
-              <div className="font-mono text-[11px] tracking-[0.08em] tabular-nums text-[#e8e4de]/75 whitespace-nowrap select-none">
+              <div className="font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] tabular-nums text-[#e8e4de]/75 whitespace-nowrap select-none">
                 <span className="text-[#e8e4de]">{formatTimecode(currentTime)}</span>
-                <span className="mx-1.5 opacity-35">/</span>
+                <span className="mx-1 sm:mx-1.5 opacity-35">/</span>
                 <span className="opacity-65">
                   {duration > 0 ? formatTimecode(duration) : fallbackDuration || '00:00'}
                 </span>
@@ -622,13 +622,13 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
             </div>
 
             {/* Right Transport: Speed · Theater · Fullscreen */}
-            <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
               <button
                 type="button"
                 onClick={() => setSpeedIndex((prev) => (prev + 1) % SPEED_STEPS.length)}
                 title="Playback speed"
                 aria-label={`Playback speed ${playbackRate}x`}
-                className="font-mono text-[11px] tracking-widest tabular-nums text-[#e8e4de]/70 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none px-1 py-1 whitespace-nowrap"
+                className="min-w-[36px] h-9 sm:min-w-0 sm:h-auto font-mono text-[10px] sm:text-[11px] tracking-widest tabular-nums text-[#e8e4de]/75 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none px-1 py-1 whitespace-nowrap flex items-center justify-center"
               >
                 {playbackRate}&times;
               </button>
@@ -651,7 +651,7 @@ export const CinemaVideoPlayer: React.FC<CinemaVideoPlayerProps> = ({
                 onClick={toggleFullscreen}
                 title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                className="w-8 h-8 flex items-center justify-center text-[#e8e4de]/80 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0"
+                className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center text-[#e8e4de]/80 hover:text-[#c8b89a] transition-colors cursor-pointer bg-transparent border-none p-0"
               >
                 {isFullscreen ? (
                   <Minimize2 className="w-4 h-4 stroke-[1.6]" />

@@ -99,7 +99,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   const isAnyHovered = hoveredProject !== null;
 
   return (
-    <section className="min-h-screen pt-24 sm:pt-28 pb-20 px-6 sm:px-8 lg:px-10 w-full relative">
+    <section className="min-h-screen pt-20 sm:pt-28 pb-14 sm:pb-20 px-5 sm:px-8 lg:px-10 w-full relative">
       {/* Inline SVG Filter for Avant-Garde Filmic Hover Distortion */}
       <svg
         aria-hidden="true"
@@ -136,9 +136,9 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         </defs>
       </svg>
 
-      {/* Section Header - Spans full width */}
+      {/* Section Header - Spans full width on a single aligned row */}
       <div
-        className="w-full flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-6 border-b transition-colors duration-300"
+        className="w-full flex flex-row items-center justify-between gap-4 pb-5 sm:pb-6 border-b transition-colors duration-300"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <h1
@@ -148,17 +148,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           All Work
         </h1>
 
-        {/* View Mode Toggle - Pinned to far right */}
-        <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-widest opacity-60 self-end sm:self-auto">
+        {/* View Mode Toggle - Pinned to far right with comfortable mobile tap targets */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 font-mono text-[11px] tracking-widest opacity-70 sm:opacity-60 -mr-1.5 sm:mr-0">
           <button
             onClick={() => {
               setHoveredProject(null);
               setViewMode('list');
             }}
-            className={`cursor-pointer transition-opacity ${
+            className={`min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center cursor-pointer transition-opacity whitespace-nowrap ${
               viewMode === 'list'
                 ? 'opacity-100 font-medium underline underline-offset-4'
-                : 'opacity-40 hover:opacity-100'
+                : 'opacity-45 hover:opacity-100'
             }`}
           >
             LIST
@@ -169,10 +169,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
               setHoveredProject(null);
               setViewMode('grid');
             }}
-            className={`cursor-pointer transition-opacity ${
+            className={`min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center cursor-pointer transition-opacity whitespace-nowrap ${
               viewMode === 'grid'
                 ? 'opacity-100 font-medium underline underline-offset-4'
-                : 'opacity-40 hover:opacity-100'
+                : 'opacity-45 hover:opacity-100'
             }`}
           >
             GRID
@@ -205,25 +205,20 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   setHoveredProject(project);
                   soundscape.playHoverSound();
                 }}
-                className={`relative group cursor-pointer transition-all duration-300 ease-out py-4 sm:py-5 px-1 sm:px-2 ${
+                className={`relative group cursor-pointer transition-all duration-300 ease-out min-h-[56px] py-3.5 sm:py-5 px-0 sm:px-2 flex items-center ${
                   isHovered
                     ? 'opacity-100 bg-white/[0.03] dark:bg-white/[0.04]'
                     : isDimmed
                     ? 'opacity-25'
-                    : 'opacity-85 hover:opacity-100'
+                    : 'opacity-90 sm:opacity-85 hover:opacity-100'
                 }`}
               >
-                {/* 4-Column Full-Width Aligned Layout */}
-                <div
-                  className="w-full grid items-center gap-4 sm:gap-8"
-                  style={{
-                    gridTemplateColumns: '40px 1fr 70px 28px',
-                  }}
-                >
+                {/* 4-Column Full-Width Aligned Layout — compact mobile columns give titles room to breathe */}
+                <div className="w-full grid items-center grid-cols-[24px_minmax(0,1fr)_auto_18px] sm:grid-cols-[40px_1fr_70px_28px] gap-3 sm:gap-8">
                   {/* Column 1: Index Number (Left aligned) */}
                   <span
                     className={`font-mono text-[11px] tabular-nums transition-colors duration-300 select-none ${
-                      isHovered ? 'text-current opacity-90 font-medium' : 'opacity-35'
+                      isHovered ? 'text-current opacity-90 font-medium' : 'opacity-40 sm:opacity-35'
                     }`}
                   >
                     {index + 1}
@@ -231,7 +226,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                   {/* Column 2: Project Title (Left aligned, fills entire width) */}
                   <span
-                    className={`text-[13px] sm:text-[14px] md:text-[15px] font-normal tracking-[0.01em] uppercase transition-colors duration-300 truncate ${
+                    className={`text-[13px] sm:text-[14px] md:text-[15px] leading-snug font-normal tracking-[0.01em] uppercase transition-colors duration-300 line-clamp-2 sm:truncate ${
                       isHovered ? 'text-current font-medium' : 'text-current/90'
                     }`}
                   >
@@ -240,7 +235,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                   {/* Column 3: Year (Right aligned) */}
                   <span
-                    className={`font-mono text-[11px] tabular-nums text-right transition-opacity duration-300 ${
+                    className={`font-mono text-[11px] tabular-nums text-right whitespace-nowrap transition-opacity duration-300 ${
                       isHovered ? 'opacity-90 font-medium' : 'opacity-45'
                     }`}
                   >
@@ -253,7 +248,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       className={`text-sm transition-all duration-300 ${
                         isHovered
                           ? 'opacity-100 translate-x-1 -translate-y-1 text-current'
-                          : 'opacity-25'
+                          : 'opacity-35 sm:opacity-25'
                       }`}
                     >
                       <ArrowUpRight className="w-4 h-4" />
@@ -280,7 +275,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
       {/* GRID VIEW - Spans 100% full width */}
       {viewMode === 'grid' && (
         <div
-          className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 pt-6"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pt-5 sm:pt-6"
           onMouseEnter={() => {
             isPointerInside.current = true;
           }}
@@ -306,10 +301,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     ? 'opacity-100 scale-[1.01] border-white/40 shadow-xl z-10'
                     : isDimmed
                     ? 'opacity-30 scale-[0.99] border-white/5'
-                    : 'opacity-90 border-white/10 hover:border-white/30'
+                    : 'opacity-95 sm:opacity-90 border-white/10 hover:border-white/30'
                 }`}
               >
-                {/* Preview Image — Monochrome B&W at rest, smoothly reveals full color + filmic distortion on hover */}
+                {/* Preview Image — Full color on mobile touch, monochrome-to-color on desktop hover */}
                 <div
                   className={`w-full h-full ${
                     isHovered ? '[filter:url(#work-film-distort)]' : ''
@@ -321,22 +316,22 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     className={`w-full h-full object-cover will-change-transform transition-[transform,filter] duration-500 ease-out ${
                       isHovered
                         ? 'scale-[1.06] [filter:grayscale(0)_brightness(0.96)_contrast(1.06)]'
-                        : '[filter:grayscale(1)_brightness(0.88)_contrast(1.08)]'
+                        : '[filter:brightness(0.94)_contrast(1.04)] md:[filter:grayscale(1)_brightness(0.88)_contrast(1.08)]'
                     }`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
                 </div>
 
-                {/* Gradient Scrim — subtle at rest, deepens smoothly on hover */}
+                {/* Gradient Scrim — readable on mobile at rest, subtle-to-deep on desktop hover */}
                 <div
                   className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent transition-opacity duration-300 ${
-                    isHovered ? 'opacity-95' : 'opacity-20'
+                    isHovered ? 'opacity-95' : 'opacity-80 md:opacity-20'
                   }`}
                 />
 
                 {/* Center Preview Button */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 hidden md:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
@@ -349,16 +344,18 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   </button>
                 </div>
 
-                {/* Bottom Card Title — hidden at rest, smoothly revealed on hover */}
+                {/* Bottom Card Title — always legible on mobile, smoothly revealed on desktop hover */}
                 <div
-                  className={`absolute bottom-3.5 left-4 right-4 flex items-baseline justify-between text-white transition-all duration-300 ease-out pointer-events-none ${
-                    isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+                  className={`absolute bottom-3 left-3.5 right-3.5 sm:bottom-3.5 sm:left-4 sm:right-4 flex items-baseline justify-between gap-3 text-white transition-all duration-300 ease-out pointer-events-none ${
+                    isHovered
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-100 translate-y-0 md:opacity-0 md:translate-y-2'
                   }`}
                 >
-                  <h3 className="text-sm font-normal tracking-wide text-amber-100 uppercase">
+                  <h3 className="text-[13px] sm:text-sm font-normal tracking-wide text-amber-100 uppercase truncate">
                     {project.title}
                   </h3>
-                  <span className="font-mono text-[11px] opacity-70 tabular-nums">
+                  <span className="font-mono text-[11px] opacity-75 tabular-nums shrink-0">
                     {project.year}
                   </span>
                 </div>

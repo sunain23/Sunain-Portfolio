@@ -292,14 +292,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const activeInfo = isHovered ? studioInfo : localInfo;
 
   return (
-    <section className="min-h-screen pt-24 sm:pt-28 pb-16 px-6 sm:px-8 lg:px-10 w-full relative flex flex-col justify-between">
+    <section className="min-h-screen pt-20 sm:pt-28 pb-12 sm:pb-16 px-5 sm:px-8 lg:px-10 w-full relative flex flex-col justify-between">
       <div>
         {/* Header */}
         <div
-          className="w-full flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b transition-colors duration-300 gap-4"
+          className="w-full flex items-center justify-between pb-5 sm:pb-6 border-b transition-colors duration-300 gap-4"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <div className="flex items-center gap-3.5 sm:gap-5 flex-wrap">
+          <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3.5 sm:gap-5">
             <h1
               className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[var(--fg-primary)]"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -309,7 +309,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
             {/* Animated Studio Emblem Video */}
             <div
-              className="relative h-9 sm:h-11 md:h-12 aspect-[720/236] overflow-hidden rounded border border-[var(--border-subtle)] bg-black shadow-xs flex items-center justify-center transition-transform duration-300 hover:scale-105"
+              className="relative h-8 sm:h-11 md:h-12 aspect-[720/236] overflow-hidden rounded border border-[var(--border-subtle)] bg-black shadow-xs flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105"
               title="Untitled. Emblem"
             >
               <video
@@ -325,18 +325,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         </div>
 
         {/* Main 2-Column Layout with minimal text and generous breathing room */}
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-12 sm:pt-16 items-start">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 pt-8 sm:pt-16 items-start">
           {/* Left Column: Minimal poetic bio */}
           <div className="lg:col-span-7 flex flex-col justify-between">
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <p
-                className="text-xl sm:text-2xl md:text-[25px] font-normal leading-[1.45] text-[var(--fg-primary)] tracking-[-0.01em]"
+                className="text-[19px] sm:text-2xl md:text-[25px] font-normal leading-[1.42] sm:leading-[1.45] text-[var(--fg-primary)] tracking-[-0.01em]"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 With close to 6 years of experience of visual story telling and creative vision.
               </p>
 
-              <p className="text-base sm:text-lg font-light leading-[1.7] text-[var(--fg-dim)]">
+              <p className="text-[15px] sm:text-lg font-light leading-[1.65] sm:leading-[1.7] text-[var(--fg-dim)]">
                 Led Short Films and Founder-led YouTube channel. Expertising in CGI, Visual Effects and Editing.
               </p>
             </div>
@@ -345,7 +345,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           {/* Right Column: Minimal Overview Card (Only 3 essential rows) */}
           <div className="lg:col-span-5 w-full">
             <div
-              className="rounded border p-6 sm:p-7 shadow-xs transition-all duration-300"
+              className="rounded border p-5 sm:p-7 shadow-xs transition-all duration-300"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-subtle)',
@@ -362,7 +362,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               {/* Clean, sparse rows */}
               <div className="divide-y font-mono text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
                 {/* BASED */}
-                <div className="py-4 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 sm:py-4 flex items-baseline justify-between gap-4">
                   <span className="text-[10px] tracking-[0.1em] uppercase opacity-40 text-[var(--fg-dim)] shrink-0">
                     BASED
                   </span>
@@ -372,7 +372,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </div>
 
                 {/* DISCIPLINES */}
-                <div className="py-4 flex items-baseline justify-between gap-4">
+                <div className="py-3.5 sm:py-4 flex items-baseline justify-between gap-4">
                   <span className="text-[10px] tracking-[0.1em] uppercase opacity-40 text-[var(--fg-dim)] shrink-0">
                     DISCIPLINES
                   </span>
@@ -382,13 +382,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 </div>
 
                 {/* AVAILABILITY */}
-                <div className="pt-4 flex items-center justify-between gap-4">
+                <div className="pt-3 sm:pt-4 flex items-center justify-between gap-4">
                   <span className="text-[10px] tracking-[0.1em] uppercase opacity-40 text-[var(--fg-dim)] shrink-0">
                     AVAILABILITY
                   </span>
                   <button
                     onClick={onNavigateToContact}
-                    className="text-right flex items-center justify-end gap-1.5 text-emerald-500 dark:text-emerald-400 font-medium text-[11px] hover:underline underline-offset-4 cursor-pointer bg-transparent border-none p-0"
+                    className="min-h-[40px] sm:min-h-0 text-right flex items-center justify-end gap-1.5 text-emerald-500 dark:text-emerald-400 font-medium text-[11px] hover:underline underline-offset-4 cursor-pointer bg-transparent border-none p-0"
                     title="Contact for commissions"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0 animate-pulse" />
@@ -403,7 +403,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* Minimal Slot-Machine Time & Automatic Timezone Bar */}
       <div
-        className="w-full mt-20 sm:mt-28 pt-8 border-t transition-colors duration-300"
+        className="w-full mt-12 sm:mt-28 pt-6 sm:pt-8 border-t transition-colors duration-300"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div
@@ -414,11 +414,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               handleToggleHover(!isHovered);
             }
           }}
-          className="inline-flex items-baseline gap-4 sm:gap-5 cursor-pointer select-none group py-1"
+          className="w-full sm:w-auto flex sm:inline-flex items-baseline justify-between sm:justify-start gap-3 sm:gap-5 cursor-pointer select-none group py-1 min-h-[44px]"
           title="Hover to switch to studio time"
         >
           {/* Hours : Minutes Slot Reels */}
-          <div className="font-mono text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[var(--fg-primary)] tabular-nums inline-flex items-center">
+          <div className="font-mono text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[var(--fg-primary)] tabular-nums inline-flex items-center shrink-0">
             <SlotDigit digit={activeInfo.hours[0]} reelIndex={0} spinKey={spinKey} />
             <SlotDigit digit={activeInfo.hours[1]} reelIndex={1} spinKey={spinKey} />
             <span className="inline-flex items-center justify-center h-[1.25em] leading-[1.25em] mx-[1px] opacity-55 group-hover:opacity-95 transition-opacity">
@@ -429,7 +429,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </div>
 
           {/* Minimal Timezone Reel Flip */}
-          <div className="relative h-[1.3em] overflow-hidden inline-flex items-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%,black_85%,transparent_100%)]">
+          <div className="relative h-[1.3em] overflow-hidden inline-flex items-center min-w-0 [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%,black_85%,transparent_100%)]">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={isHovered ? 'studio-tz' : `local-tz-${localInfo.label}`}
@@ -437,7 +437,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 animate={{ y: '0%', opacity: 1 }}
                 exit={{ y: '115%', opacity: 0 }}
                 transition={{ duration: 0.45, ease: [0.14, 0.94, 0.24, 1] }}
-                className="font-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[var(--fg-dim)] group-hover:text-[var(--fg-primary)] transition-colors whitespace-nowrap block"
+                className="font-mono text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[var(--fg-dim)] group-hover:text-[var(--fg-primary)] transition-colors whitespace-nowrap truncate block"
               >
                 {activeInfo.label}
               </motion.span>
